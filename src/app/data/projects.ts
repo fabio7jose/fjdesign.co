@@ -2,7 +2,7 @@ import lacreiThumbnail from '../../assets/lacrei/lacrei-thumbnail.png';
 import guiaThumbnail from '../../assets/guia-moteis/guia-moteis-thumbnail.png';
 import copilotoThumbnail from '../../assets/copiloto-financeiro/capa-copiloto-financeiro-pt.webp';
 
-export type ProjectTranslationKey = 'copiloto' | 'lacrei' | 'guiaMoteis' | 'ultrafarma';
+export type ProjectTranslationKey = 'copiloto' | 'lacrei' | 'guiaMoteis' | 'ultrafarma' | 'prosegurChile';
 
 export interface Project {
   id: number;
@@ -15,14 +15,32 @@ export interface Project {
   category: string;
   image?: string;
   imagePosition?: string;
+  deviceCoverTitle?: string;
   tags: string[];
   tagsPt?: string[];
   year: string;
   quoteThumbnail?: { pt: string; en: string };
-  scopeLabel?: { pt: string; en: string };
 }
 
 const projectEntries: Project[] = [
+  {
+    id: 9,
+    slug: 'prosegur-chile',
+    published: true,
+    translationKey: 'prosegurChile',
+    addedOrder: 6,
+    title: {
+      pt: 'Prosegur Chile · Landing page de cotação',
+      en: 'Prosegur Chile · Quote request landing page',
+    },
+    context: 'WEB DESIGN · UX/UI DESIGN',
+    category: 'Landing Pages',
+    image: '/case-studies/prosegur-chile/lp-mobile.jpg',
+    deviceCoverTitle: 'Prosegur Chile',
+    tags: ['Web Design', 'UX/UI Design', 'Responsive Design', 'Figma'],
+    tagsPt: ['Web Design', 'UX/UI Design', 'Design responsivo', 'Figma'],
+    year: '2026',
+  },
   {
     id: 8,
     slug: 'ultrafarma',
@@ -58,23 +76,19 @@ const projectEntries: Project[] = [
     tags: ['UX Research', 'Product Strategy', 'AI Design', 'Figma'],
     tagsPt: ['UX Research', 'Product Strategy', 'AI Design', 'Figma'],
     year: '2025',
-    scopeLabel: {
-      pt: 'Discovery & Arquitetura',
-      en: 'Discovery & Architecture',
-    },
   },
   {
     id: 0,
     slug: 'lacrei-saude',
-    published: false,
+    published: true,
     translationKey: 'lacrei',
     addedOrder: 2,
     title: {
-      en: 'Lacrei Saúde: Inclusive Healthcare Platform',
-      pt: 'Lacrei Saúde: Plataforma de Saúde Inclusiva',
+      en: 'Lacrei Saúde · Finding affirming healthcare',
+      pt: 'Lacrei Saúde · Busca por atendimento acolhedor',
     },
     context: 'UX/UI DESIGN · WEB PLATFORM',
-    category: 'UX/UI DESIGN · WEB PLATFORM',
+    category: 'UX Design',
     image: lacreiThumbnail,
     imagePosition: '20% center',
     tags: ['UX Research', 'UI Design', 'Figma', 'Design Thinking'],

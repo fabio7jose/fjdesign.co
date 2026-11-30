@@ -1,5 +1,6 @@
 import { createBrowserRouter, redirect } from 'react-router';
 import { projects } from './data/projects';
+import { CaseStudyProsegurChile } from './pages/CaseStudyProsegurChile';
 import { Home } from './pages/Home';
 import { CaseStudyLacrei } from './pages/CaseStudyLacrei';
 import { CaseStudyGuiaMoteis } from './pages/CaseStudyGuiaMoteis';
@@ -12,6 +13,7 @@ const caseStudyPages = {
   guiaMoteis: CaseStudyGuiaMoteis,
   copiloto: CaseStudyCopiloto,
   ultrafarma: CaseStudyUltrafarma,
+  prosegurChile: CaseStudyProsegurChile,
 };
 
 export const router = createBrowserRouter([

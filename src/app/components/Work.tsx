@@ -81,7 +81,17 @@ function ProjectCard({
         className="work-thumb relative w-full overflow-hidden"
         style={{ borderRadius: '12px 12px 0 0' }}
       >
-        {project.quoteThumbnail ? (
+        {project.deviceCoverTitle && project.image ? (
+          <div className="work-device-cover" aria-hidden="true">
+            <div className="work-device-cover-copy">
+              <p>{project.deviceCoverTitle}</p>
+              <span>Fábio José</span>
+            </div>
+            <div className="work-device-frame">
+              <img src={project.image} alt="" width={390} height={3445} loading="lazy" decoding="async" />
+            </div>
+          </div>
+        ) : project.quoteThumbnail ? (
           <div
             style={{
               position: 'absolute',
@@ -143,36 +153,6 @@ function ProjectCard({
               display: 'block',
             }}
           />
-        )}
-
-        {/* Scope badge */}
-        {project.scopeLabel && (
-          <div
-            style={{
-              position: 'absolute',
-              top: '12px',
-              left: '12px',
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: accent,
-              backdropFilter: 'blur(4px)',
-              borderRadius: '999px',
-              padding: '0.22rem 0.65rem',
-              zIndex: 2,
-            }}
-          >
-            <span
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '10px',
-                fontWeight: 600,
-                color: accentFg,
-                letterSpacing: '0.05em',
-              }}
-            >
-              {project.scopeLabel[lang]}
-            </span>
-          </div>
         )}
 
         {/* Subtle hover wash. The action remains visible below the image. */}
@@ -320,7 +300,52 @@ export function Work() {
     style.id = 'work-card-styles';
     style.textContent = `
       .work-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-      .work-thumb { aspect-ratio: 16 / 9; }
+      .work-thumb { aspect-ratio: 16 / 9; container-type: inline-size; }
+      .work-device-cover {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 85% 84%, #453614, #17140e 55%, #111 92%);
+        color: white;
+      }
+      .work-device-cover-copy {
+        position: absolute;
+        left: 7%;
+        top: 33%;
+        width: 48%;
+      }
+      .work-device-cover-copy p {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 7.3cqw;
+        font-weight: 700;
+        letter-spacing: -.04em;
+        line-height: 1.03;
+        margin: 0 0 2cqw;
+        max-width: 8ch;
+      }
+      .work-device-cover-copy span {
+        color: #f6d24e;
+        font-family: 'Inter', sans-serif;
+        font-size: 2.6cqw;
+      }
+      .work-device-frame {
+        position: absolute;
+        top: 6%;
+        right: 8%;
+        width: 33%;
+        border: max(2px, .65cqw) solid #5b5444;
+        padding: .8cqw;
+        border-radius: 4cqw;
+        overflow: hidden;
+        background: #151515;
+        box-shadow: 0 1.4cqw 4cqw rgba(0, 0, 0, .55);
+      }
+      .work-device-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 3cqw;
+      }
       @media (min-width: 768px) {
         .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
@@ -366,7 +391,7 @@ export function Work() {
             {t.work.label}
           </span>
           <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '0.75rem', color: textMuted, letterSpacing: '0.05em' }}>
-            02
+            01
           </span>
         </motion.div>
 
